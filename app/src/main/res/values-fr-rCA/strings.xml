@@ -1,12 +1,11 @@
-<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">AndroidLabs</string>
-    <string name="title_text">J\'aime Android</string>
-    <string name="switch_text">Activer/Désactiver</string>
-    <string name="press_me">Appuie-moi</string>
-    <string name="check_me">Coche-moi</string>
-    <string name="edit_hint">J\'aime Android</string>
-    <string name="toast_message">L\'étiquette a été mise à jour.</string>
-    <string name="snackbar_message">Case cochée</string>
-    <string name="undo_text">Annuler</string>
+    <string name="app_name">CST2335 Lab 4</string>
+    <string name="type_here">Tapez ici</string>
+    <string name="urgent">Urgent</string>
+    <string name="add">Ajouter</string>
+
+    <string name="delete_title">Voulez-vous supprimer ceci ?</string>
+    <string name="delete_message">La ligne sélectionnée est : %1$d</string>
+    <string name="yes">Oui</string>
+    <string name="no">Non</string>
 </resources>

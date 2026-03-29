@@ -2,20 +2,20 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <application
-        android:allowBackup="true"
-        android:label="AndroidLabs"
-        android:supportsRtl="true"
+        android:label="@string/app_name"
         android:theme="@style/Theme.AndroidLabs">
-
         <activity
-            android:name="com.example.androidlabs.MainActivity"
+            android:name=".MainActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
+
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-
+        <activity
+            android:name=".NameActivity"
+            android:exported="false" />
     </application>
 
 </manifest>

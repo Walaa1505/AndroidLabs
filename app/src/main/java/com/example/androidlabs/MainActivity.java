@@ -1,56 +1,113 @@
 package com.example.androidlabs;
 
+import android.graphics.Color;
 import android.os.Bundle;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.BaseAdapter;
 import android.widget.Button;
-import android.widget.CheckBox;
 import android.widget.EditText;
-import android.widget.Switch;
+import android.widget.ListView;
 import android.widget.TextView;
-import android.widget.Toast;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.SwitchCompat;
 
-import com.google.android.material.snackbar.Snackbar;
+import java.util.ArrayList;
 
 public class MainActivity extends AppCompatActivity {
 
-    TextView titleText;
-    Button pressButton;
-    Switch switch1;
-    CheckBox checkBox;
-    EditText editText;
+    ListView todoListView;
+    EditText todoEditText;
+    SwitchCompat urgentSwitch;
+    Button addButton;
+
+    ArrayList<TodoItem> items = new ArrayList<>();
+    MyAdapter adapter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_main_linear);
+        setContentView(R.layout.activity_main);
 
-        titleText = findViewById(R.id.titleText);
-        pressButton = findViewById(R.id.pressButton);
-        switch1 = findViewById(R.id.switch1);
-        checkBox = findViewById(R.id.checkBox);
-        editText = findViewById(R.id.editText);
+        todoListView = findViewById(R.id.todoListView);
+        todoEditText = findViewById(R.id.todoEditText);
+        urgentSwitch = findViewById(R.id.urgentSwitch);
+        addButton = findViewById(R.id.addButton);
 
-        pressButton.setOnClickListener(v -> {
-            String userText = editText.getText().toString();
+        adapter = new MyAdapter();
+        todoListView.setAdapter(adapter);
 
-            if (!userText.isEmpty()) {
-                titleText.setText(userText);
+        addButton.setOnClickListener(click -> {
+            String userText = todoEditText.getText().toString();
+            boolean isUrgent = urgentSwitch.isChecked();
+
+            TodoItem newItem = new TodoItem(userText, isUrgent);
+            items.add(newItem);
+
+            todoEditText.setText("");
+            adapter.notifyDataSetChanged();
+        });
+
+        todoListView.setOnItemLongClickListener((parent, view, position, id) -> {
+
+            AlertDialog.Builder builder = new AlertDialog.Builder(MainActivity.this);
+
+            builder.setTitle(getString(R.string.delete_title));
+            builder.setMessage(getString(R.string.delete_message, position));
+
+            builder.setPositiveButton(getString(R.string.yes), (dialog, which) -> {
+                items.remove(position);
+                adapter.notifyDataSetChanged();
+            });
+
+            builder.setNegativeButton(getString(R.string.no), (dialog, which) -> {
+                dialog.dismiss();
+            });
+
+            builder.show();
+            return true;
+        });
+    }
+
+    private class MyAdapter extends BaseAdapter {
+
+        @Override
+        public int getCount() {
+            return items.size();
+        }
+
+        @Override
+        public Object getItem(int position) {
+            return items.get(position);
+        }
+
+        @Override
+        public long getItemId(int position) {
+            return position;
+        }
+
+        @Override
+        public View getView(int position, View convertView, ViewGroup parent) {
+            LayoutInflater inflater = getLayoutInflater();
+            View view = inflater.inflate(R.layout.todo_item, parent, false);
+
+            TextView todoText = view.findViewById(R.id.todoText);
+            TodoItem currentItem = items.get(position);
+
+            todoText.setText(currentItem.text);
+
+            if (currentItem.isUrgent) {
+                view.setBackgroundColor(Color.RED);
+                todoText.setTextColor(Color.WHITE);
             } else {
-                titleText.setText(getString(R.string.title_text));
+                view.setBackgroundColor(Color.WHITE);
+                todoText.setTextColor(Color.BLACK);
             }
 
-            Toast.makeText(
-                    MainActivity.this,
-                    getString(R.string.toast_message),
-                    Toast.LENGTH_SHORT
-            ).show();
-        });
-
-        checkBox.setOnClickListener(v -> {
-            Snackbar.make(v, getString(R.string.snackbar_message), Snackbar.LENGTH_LONG)
-                    .setAction(getString(R.string.undo_text), view -> checkBox.setChecked(false))
-                    .show();
-        });
+            return view;
+        }
     }
 }
