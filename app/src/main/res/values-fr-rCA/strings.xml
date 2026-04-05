@@ -1,11 +1,3 @@
 <resources>
-    <string name="app_name">CST2335 Lab 5</string>
-    <string name="type_here">Tapez ici</string>
-    <string name="urgent">Urgent</string>
-    <string name="add">Ajouter</string>
-
-    <string name="delete_title">Voulez-vous supprimer ceci ?</string>
-    <string name="delete_message">La ligne sélectionnée est : %1$d</string>
-    <string name="yes">Oui</string>
-    <string name="no">Non</string>
+    <string name="app_name">CST2335 Lab 7</string>
 </resources>
