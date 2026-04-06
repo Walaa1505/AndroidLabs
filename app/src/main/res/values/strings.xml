@@ -1,3 +1,7 @@
 <resources>
-    <string name="app_name">CST2335 Lab 7</string>
+    <string name="app_name">AndroidLabs</string>
+    <string name="open">Open Drawer</string>
+    <string name="close">Close Drawer</string>
+    <string name="second_activity_title">Second Activity</string>
+    <string name="second_activity_text">This is the Second Activity</string>
 </resources>

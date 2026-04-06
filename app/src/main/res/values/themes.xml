@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <style name="Base.Theme.AndroidLabs" parent="Theme.MaterialComponents.DayNight.DarkActionBar" />
+    <style name="Base.Theme.AndroidLabs" parent="Theme.MaterialComponents.DayNight.DarkActionBar">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+    </style>
 
     <style name="Theme.AndroidLabs" parent="Base.Theme.AndroidLabs" />
 
